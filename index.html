@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Portfolio | นายภาณุเมศวร์ พงษ์ประติยานนท์</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        prompt: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: '#0F172A',
+                        darkBlue: '#1E3A8A',
+                        skyLight: '#38BDF8',
+                        slateLight: '#F1F5F9',
+                        slateDark: '#334155',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(24px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #0284C7 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .tech-grid {
+            background-image: radial-gradient(rgba(56, 189, 248, 0.15) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-200 selection:text-blue-900">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-navy/90 backdrop-blur-md border-b border-slate-700/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#home" class="flex items-center space-x-2 text-white font-semibold text-lg tracking-wide">
+                    <span class="w-8 h-8 rounded-lg bg-sky-500 flex items-center justify-center text-navy font-bold">
+                        <i class="fa-solid fa-code"></i>
+                    </span>
+                    <span>Panumet<span class="text-sky-400">.Dev</span></span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-200">
+                    <a href="#home" class="hover:text-sky-400 transition">หน้าแรก</a>
+                    <a href="#about" class="hover:text-sky-400 transition">ประวัติ</a>
+                    <a href="#skills" class="hover:text-sky-400 transition">ทักษะ</a>
+                    <a href="#projects" class="hover:text-sky-400 transition">ผลงาน</a>
+                    <a href="#activities" class="hover:text-sky-400 transition">กิจกรรม & เกียรติบัตร</a>
+                    <a href="#contact" class="px-4 py-2 rounded-full bg-sky-500 text-navy font-semibold hover:bg-sky-400 transition shadow-lg shadow-sky-500/20">ติดต่อ</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-btn" class="md:hidden text-slate-200 hover:text-sky-400 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy border-b border-slate-700 px-4 pt-2 pb-4 space-y-2 text-slate-200 text-sm">
+            <a href="#home" class="block py-2 hover:text-sky-400">หน้าแรก</a>
+            <a href="#about" class="block py-2 hover:text-sky-400">ประวัติ</a>
+            <a href="#skills" class="block py-2 hover:text-sky-400">ทักษะ</a>
+            <a href="#projects" class="block py-2 hover:text-sky-400">ผลงาน</a>
+            <a href="#activities" class="block py-2 hover:text-sky-400">กิจกรรม & เกียรติบัตร</a>
+            <a href="#contact" class="block py-2 text-sky-400 font-semibold">ติดต่อ</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient tech-grid min-h-screen flex items-center pt-20 pb-16 relative overflow-hidden">
+        <!-- Decorative blobs -->
+        <div class="absolute top-20 right-10 w-72 h-72 bg-sky-400/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 left-10 w-80 h-80 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="lg:col-span-7 text-center lg:text-left text-white space-y-6 animate-fade-in-up">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-sky-400/30 text-sky-300 text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+                        E-Portfolio เตรียมศึกษาต่อระดับมหาวิทยาลัย
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-bold leading-tight">
+                        สวัสดีครับ ผม<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-white">
+                            นายภาณุเมศวร์ พงษ์ประติยานนท์
+                        </span>
+                    </h1>
+                    <p class="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-light leading-relaxed">
+                        นักเรียนชั้นมัธยมศึกษาปีที่ 6 โรงเรียนธัญรัตน์ ผู้หลงใหลในการเขียนโปรแกรม ปัญญาประดิษฐ์ (AI) หุ่นยนต์ และการออกแบบนวัตกรรม มุ่งมั่นเข้าศึกษาต่อ <strong class="text-sky-300 font-medium">คณะวิทยาศาสตร์ สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี</strong>
+                    </p>
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#projects" class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-navy font-semibold transition shadow-lg shadow-sky-500/30 flex items-center gap-2">
+                            <i class="fa-solid fa-laptop-code"></i> ดูผลงานโครงงาน
+                        </a>
+                        <a href="#about" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-medium transition flex items-center gap-2">
+                            <i class="fa-solid fa-user"></i> ประวัติส่วนตัว
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Profile Image -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative animate-float">
+                        <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-3xl p-2 bg-gradient-to-tr from-sky-400 via-blue-500 to-slate-200 shadow-2xl shadow-sky-500/30">
+                            <!-- เปลี่ยน src ด้านล่างเป็น path รูปโปรไฟล์ของคุณ เช่น assets/profile.jpg -->
+                            <img src="https://placehold.co/500x500/0F172A/38BDF8?text=Panumet+Profile" 
+                                 alt="รูปโปรไฟล์ นายภาณุเมศวร์ พงษ์ประติยานนท์" 
+                                 class="w-full h-full object-cover rounded-2xl bg-slate-900">
+                        </div>
+                        <div class="absolute -bottom-4 -left-4 bg-white text-navy px-4 py-2.5 rounded-xl shadow-xl border border-slate-200 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-blue-100 text-darkBlue flex items-center justify-center">
+                                <i class="fa-solid fa-robot text-lg"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-xs text-slate-500 font-medium">ความสนใจหลัก</p>
+                                <p class="text-sm font-bold text-navy">Coding • AI • Robotics</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Education Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <span class="text-sky-600 font-semibold text-sm uppercase tracking-wider">About Me</span>
+                <h2 class="text-3xl font-bold text-navy mt-1">ประวัติส่วนตัว และการศึกษา</h2>
+                <div class="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Personal Info Card -->
+                <div class="bg-slateLight/60 rounded-2xl p-8 border border-slate-200 hover:shadow-lg transition">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-darkBlue text-white flex items-center justify-center">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy">ข้อมูลส่วนตัว</h3>
+                    </div>
+                    <ul class="space-y-4 text-slateDark">
+                        <li class="flex justify-between border-b border-slate-200 pb-2">
+                            <span class="font-medium text-slate-500">ชื่อ - นามสกุล</span>
+                            <span class="font-semibold text-navy text-right">นายภาณุเมศวร์ พงษ์ประติยานนท์</span>
+                        </li>
+                        <li class="flex justify-between border-b border-slate-200 pb-2">
+                            <span class="font-medium text-slate-500">ระดับการศึกษา</span>
+                            <span class="font-semibold text-navy text-right">มัธยมศึกษาปีที่ 6</span>
+                        </li>
+                        <li class="flex justify-between border-b border-slate-200 pb-2">
+                            <span class="font-medium text-slate-500">สถานศึกษา</span>
+                            <span class="font-semibold text-navy text-right">โรงเรียนธัญรัตน์</span>
+                        </li>
+                        <li class="flex justify-between border-b border-slate-200 pb-2">
+                            <span class="font-medium text-slate-500">แผนการเรียน (ข้อมูลตัวอย่าง)</span>
+                            <span class="font-semibold text-navy text-right">วิทย์-คณิต / เทคโนโลยี</span>
+                        </li>
+                        <li class="flex justify-between pb-1">
+                            <span class="font-medium text-slate-500">เกรดเฉลี่ยสะสม (ข้อมูลตัวอย่าง)</span>
+                            <span class="font-semibold text-darkBlue text-right">3.xx</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Education & Goal Card -->
+                <div class="space-y-6">
+                    <div class="bg-slateLight/60 rounded-2xl p-8 border border-slate-200 hover:shadow-lg transition">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-navy">ประวัติการศึกษา</h3>
+                        </div>
+                        <div class="space-y-4 border-l-2 border-sky-400 pl-4 ml-2">
+                            <div>
+                                <p class="text-xs font-semibold text-sky-600">ปัจจุบัน (ข้อมูลตัวอย่าง: พ.ศ. 2567 - 2569)</p>
+                                <p class="font-bold text-navy">มัธยมศึกษาตอนปลาย (ม.4 - ม.6)</p>
+                                <p class="text-sm text-slate-600">โรงเรียนธัญรัตน์ จังหวัดปทุมธานี</p>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-slate-500">(ข้อมูลตัวอย่าง: พ.ศ. 2564 - 2566)</p>
+                                <p class="font-bold text-navy">มัธยมศึกษาตอนต้น (ม.1 - ม.3)</p>
+                                <p class="text-sm text-slate-600">โรงเรียนธัญรัตน์ (แก้ไขได้ภายหลัง)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-navy to-darkBlue text-white rounded-2xl p-8 shadow-lg">
+                        <div class="flex items-center gap-3 mb-3">
+                            <i class="fa-solid fa-bullseye text-sky-400 text-xl"></i>
+                            <h3 class="text-xl font-bold">เป้าหมายและเหตุผลที่อยากเรียนต่อ</h3>
+                        </div>
+                        <p class="text-slate-200 text-sm leading-relaxed">
+                            ผมมีความมุ่งมั่นที่จะเข้าศึกษาต่อใน <strong class="text-sky-300">คณะวิทยาศาสตร์ สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี</strong> เพราะเชื่อว่าการเขียนโปรแกรม ปัญญาประดิษฐ์ (AI) และการพัฒนาซอฟต์แวร์คือกุญแจสำคัญในการสร้างสรรค์นวัตกรรมเพื่อแก้ปัญหาในชีวิตประจำวัน และต้องการนำความรู้ด้านวิศวกรรมและวิทยาการคอมพิวเตอร์ไปต่อยอดพัฒนาระบบอัจฉริยะและหุ่นยนต์ที่เป็นประโยชน์ต่อสังคมต่อไป
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-slateLight">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <span class="text-sky-600 font-semibold text-sm uppercase tracking-wider">Skills & Abilities</span>
+                <h2 class="text-3xl font-bold text-navy mt-1">ทักษะและความสามารถ <span class="text-sm font-normal text-slate-500">(ข้อมูลตัวอย่าง)</span></h2>
+                <div class="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Skill Card 1 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:-translate-y-1 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-darkBlue flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3 class="font-bold text-navy text-lg mb-2">Programming</h3>
+                    <p class="text-sm text-slate-600 mb-4">Python, C/C++, HTML, CSS, JavaScript</p>
+                    <div class="w-full bg-slate-100 rounded-full h-2">
+                        <div class="bg-darkBlue h-2 rounded-full" style="width: 80%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill Card 2 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:-translate-y-1 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3 class="font-bold text-navy text-lg mb-2">AI & Data</h3>
+                    <p class="text-sm text-slate-600 mb-4">Machine Learning พื้นฐาน, OpenCV, วิเคราะห์ข้อมูล</p>
+                    <div class="w-full bg-slate-100 rounded-full h-2">
+                        <div class="bg-sky-500 h-2 rounded-full" style="width: 65%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill Card 3 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:-translate-y-1 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-slate-100 text-slateDark flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3 class="font-bold text-navy text-lg mb-2">Robotics & IoT</h3>
+                    <p class="text-sm text-slate-600 mb-4">Arduino, ESP32, เซนเซอร์และระบบควบคุมอัตโนมัติ</p>
+                    <div class="w-full bg-slate-100 rounded-full h-2">
+                        <div class="bg-slate-600 h-2 rounded-full" style="width: 75%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill Card 4 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:-translate-y-1 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h3 class="font-bold text-navy text-lg mb-2">Innovation & Design</h3>
+                    <p class="text-sm text-slate-600 mb-4">Git/GitHub, การออกแบบ UI พื้นฐาน, การแก้ปัญหา</p>
+                    <div class="w-full bg-slate-100 rounded-full h-2">
+                        <div class="bg-indigo-600 h-2 rounded-full" style="width: 70%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <span class="text-sky-600 font-semibold text-sm uppercase tracking-wider">Portfolio Projects</span>
+                <h2 class="text-3xl font-bold text-navy mt-1">ผลงานและโครงงาน <span class="text-sm font-normal text-slate-500">(ข้อมูลตัวอย่าง)</span></h2>
+                <div class="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition group flex flex-col">
+                    <div class="overflow-hidden h-48 bg-slate-900">
+                        <img src="https://placehold.co/600x400/0F172A/38BDF8?text=Smart+Trash+AI" alt="Smart Trash AI" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-semibold text-sky-600 bg-sky-50 px-3 py-1 rounded-full w-fit mb-3">AI & IoT (ตัวอย่าง)</span>
+                        <h3 class="text-xl font-bold text-navy mb-2">ถังขยะคัดแยกอัจฉริยะด้วย AI</h3>
+                        <p class="text-slate-600 text-sm mb-6 flex-1">โครงงานระบบตรวจจับและคัดแยกขยะรีไซเคิลอัตโนมัติโดยใช้โมเดล Image Classification ร่วมกับบอร์ด ESP32</p>
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-darkBlue hover:text-sky-500 transition">
+                            <i class="fa-brands fa-github text-lg"></i> ดูโค้ดบน GitHub (ลิงก์ตัวอย่าง) <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition group flex flex-col">
+                    <div class="overflow-hidden h-48 bg-slate-900">
+                        <img src="https://placehold.co/600x400/1E3A8A/FFFFFF?text=Line+Following+Robot" alt="Line Following Robot" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-semibold text-darkBlue bg-blue-50 px-3 py-1 rounded-full w-fit mb-3">Robotics (ตัวอย่าง)</span>
+                        <h3 class="text-xl font-bold text-navy mb-2">หุ่นยนต์เดินตามเส้นอัตโนมัติ</h3>
+                        <p class="text-slate-600 text-sm mb-6 flex-1">ออกแบบและเขียนโปรแกรมควบคุมหุ่นยนต์เดินตามเส้นด้วยอัลกอริทึม PID บนแพลตฟอร์ม Arduino เพื่อการแข่งขัน</p>
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-darkBlue hover:text-sky-500 transition">
+                            <i class="fa-brands fa-github text-lg"></i> ดูโค้ดบน GitHub (ลิงก์ตัวอย่าง) <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition group flex flex-col">
+                    <div class="overflow-hidden h-48 bg-slate-900">
+                        <img src="https://placehold.co/600x400/334155/38BDF8?text=E-Portfolio+Website" alt="E-Portfolio Website" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-semibold text-slateDark bg-slate-100 px-3 py-1 rounded-full w-fit mb-3">Web Development</span>
+                        <h3 class="text-xl font-bold text-navy mb-2">เว็บไซต์ E-Portfolio ส่วนตัว</h3>
+                        <p class="text-slate-600 text-sm mb-6 flex-1">พัฒนาเว็บไซต์แนะนำตัวและรวบรวมผลงานแบบ Responsive ด้วย HTML, CSS และ JavaScript เผยแพร่ผ่าน GitHub Pages</p>
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-darkBlue hover:text-sky-500 transition">
+                            <i class="fa-brands fa-github text-lg"></i> ดูโค้ดบน GitHub (ลิงก์ตัวอย่าง) <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities & Certificates Section -->
+    <section id="activities" class="py-20 bg-slateLight">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <span class="text-sky-600 font-semibold text-sm uppercase tracking-wider">Activities & Certificates</span>
+                <h2 class="text-3xl font-bold text-navy mt-1">กิจกรรมและเกียรติบัตร <span class="text-sm font-normal text-slate-500">(ข้อมูลตัวอย่าง)</span></h2>
+                <div class="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 flex items-start gap-4 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-certificate"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-500 font-medium">ปีการศึกษา 2568 (ข้อมูลตัวอย่าง)</span>
+                        <h3 class="font-bold text-navy text-lg">เกียรติบัตรการอบรมเชิงปฏิบัติการ Python & AI</h3>
+                        <p class="text-sm text-slate-600 mt-1">เข้าร่วมการอบรมพื้นฐานการเขียนโปรแกรมภาษา Python และการประยุกต์ใช้ปัญญาประดิษฐ์เบื้องต้น</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 flex items-start gap-4 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-blue-100 text-darkBlue flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-500 font-medium">ปีการศึกษา 2568 (ข้อมูลตัวอย่าง)</span>
+                        <h3 class="font-bold text-navy text-lg">การแข่งขันหุ่นยนต์และนวัตกรรมระดับโรงเรียน</h3>
+                        <p class="text-sm text-slate-600 mt-1">ร่วมทีมพัฒนาหุ่นยนต์ควบคุมอัตโนมัติในงานสัปดาห์วิทยาศาสตร์ โรงเรียนธัญรัตน์</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 flex items-start gap-4 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-slate-100 text-slateDark flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-500 font-medium">ปีการศึกษา 2567 (ข้อมูลตัวอย่าง)</span>
+                        <h3 class="font-bold text-navy text-lg">กิจกรรม Open House วิทยาการคอมพิวเตอร์</h3>
+                        <p class="text-sm text-slate-600 mt-1">เข้าร่วมเยี่ยมชมและศึกษาหลักสูตรคณะวิทยาศาสตร์ สาขาวิทยาการคอมพิวเตอร์ มทร.ธัญบุรี</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 flex items-start gap-4 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-laptop"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-500 font-medium">ปีการศึกษา 2567 (ข้อมูลตัวอย่าง)</span>
+                        <h3 class="font-bold text-navy text-lg">สมาชิกชมรมคอมพิวเตอร์และเทคโนโลยี</h3>
+                        <p class="text-sm text-slate-600 mt-1">ร่วมจัดกิจกรรมแลกเปลี่ยนความรู้ด้านการเขียนโค้ดและการออกแบบโครงงานเทคโนโลยี</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-navy text-white relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <span class="text-sky-400 font-semibold text-sm uppercase tracking-wider">Contact</span>
+            <h2 class="text-3xl font-bold mt-1 mb-4">ช่องทางติดต่อ</h2>
+            <p class="text-slate-300 mb-10 text-sm sm:text-base">
+                สามารถติดต่อเพื่อสอบถามข้อมูลเพิ่มเติมเกี่ยวกับผลงานหรือโครงงานได้ผ่านช่องทางด้านล่าง (ข้อมูลตัวอย่าง — กรุณาแก้ไขเป็นข้อมูลของคุณก่อนเผยแพร่)
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <a href="mailto:example@email.com" class="bg-white/5 hover:bg-white/10 border border-slate-700 rounded-2xl p-6 transition group">
+                    <i class="fa-solid fa-envelope text-2xl text-sky-400 mb-3 group-hover:scale-110 transition"></i>
+                    <h3 class="font-semibold">อีเมล</h3>
+                    <p class="text-xs text-slate-400 mt-1">example@email.com</p>
+                </a>
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="bg-white/5 hover:bg-white/10 border border-slate-700 rounded-2xl p-6 transition group">
+                    <i class="fa-brands fa-github text-2xl text-sky-400 mb-3 group-hover:scale-110 transition"></i>
+                    <h3 class="font-semibold">GitHub</h3>
+                    <p class="text-xs text-slate-400 mt-1">github.com/your-username</p>
+                </a>
+                <div class="bg-white/5 border border-slate-700 rounded-2xl p-6">
+                    <i class="fa-solid fa-location-dot text-2xl text-sky-400 mb-3"></i>
+                    <h3 class="font-semibold">สถานศึกษา</h3>
+                    <p class="text-xs text-slate-400 mt-1">โรงเรียนธัญรัตน์ จ.ปทุมธานี</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-6 text-center text-sm border-t border-slate-800">
+        <p>&copy; 2026 นายภาณุเมศวร์ พงษ์ประติยานนท์ | E-Portfolio สำหรับเตรียมศึกษาต่อระดับมหาวิทยาลัย</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Navbar background shadow on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-lg', 'bg-navy');
+                navbar.classList.remove('bg-navy/90');
+            } else {
+                navbar.classList.remove('shadow-lg', 'bg-navy');
+                navbar.classList.add('bg-navy/90');
+            }
+        });
+    </script>
+</body>
+</html>
